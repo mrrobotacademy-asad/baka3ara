@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية مستر روبوت للتدريب وتعليم البرمجة والذكاء الإصطناعي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-color: #c9d1d9;
+            --accent-color: #58a6ff;
+            --success-color: #2ea44f;
+            --danger-color: #f85149;
+            --warning-color: #f0883e;
+            --border-color: #30363d;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            max-width: 120px;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            margin: 10px 0 5px 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.3s, opacity 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover { opacity: 0.9; }
+        .btn:disabled { background-color: #21262d; color: #8b949e; cursor: not-allowed; }
+        .btn-youtube { background-color: #ff0000; }
+        .btn-whatsapp { background-color: #25d366; }
+        .btn-check { background-color: #8957e5; }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .timer-box {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--warning-color);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-family: 'Fira Code', monospace;
+            z-index: 1000;
+        }
+
+        pre, .code-editor {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 6px;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Fira Code', monospace;
+            overflow-x: auto;
+            color: #ff7b72;
+        }
+        
+        .editor-container {
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .editor-header {
+            background-color: #1f242c;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .code-editor {
+            width: 100%;
+            height: 140px;
+            background-color: #0d1117;
+            color: #79c0ff;
+            border: none;
+            resize: vertical;
+            box-sizing: border-box;
+            font-size: 1rem;
+            line-height: 1.5;
+            padding: 15px;
+        }
+        .code-editor:focus {
+            outline: none;
+        }
+        .console-output {
+            background-color: #05070a;
+            border-top: 1px solid var(--border-color);
+            padding: 15px;
+            font-family: 'Fira Code', monospace;
+            direction: ltr;
+            text-align: left;
+            min-height: 50px;
+            color: #58a6ff;
+            white-space: pre-wrap;
+        }
+        .console-title {
+            font-size: 0.8rem;
+            color: #8b949e;
+            margin-bottom: 5px;
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .badge {
+            background-color: #21262d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .info-block {
+            margin: 15px 0;
+            padding: 10px 15px;
+            border-left: 4px solid var(--accent-color);
+            background-color: rgba(88, 166, 255, 0.1);
+            border-radius: 0 6px 6px 0;
+        }
+        .info-block.mistake {
+            border-left-color: var(--danger-color);
+            background-color: rgba(248, 81, 73, 0.1);
+        }
+        .info-block.challenge {
+            border-left-color: var(--warning-color);
+            background-color: rgba(240, 136, 62, 0.1);
+        }
+
+        .breakdown-list { padding-right: 20px; margin: 10px 0; }
+        .breakdown-list li { margin-bottom: 5px; }
+
+        .options-list { list-style: none; padding: 0; margin: 20px 0; }
+        .option-item {
+            margin-bottom: 12px;
+            background-color: var(--bg-color);
+            padding: 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .option-item:hover { background-color: #1f242c; }
+        .option-item input { margin-left: 12px; cursor: pointer; }
+        
+        .option-item.correct {
+            background-color: rgba(46, 164, 79, 0.15) !important;
+            border-color: var(--success-color) !important;
+        }
+        .option-item.wrong {
+            background-color: rgba(248, 81, 73, 0.15) !important;
+            border-color: var(--danger-color) !important;
+        }
+
+        .feedback-msg {
+            font-weight: bold;
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .certificate-box {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 8px double var(--accent-color);
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            color: #fff;
+            margin-top: 20px;
+        }
+        .certificate-box h2 { color: #ffd700; font-size: 2.2rem; margin-top: 0; }
+        .certificate-box .student-name { font-size: 2rem; color: var(--accent-color); margin: 20px 0; font-weight: bold; }
+
+        #quiz-container, #result-container { display: none; }
+
+        .interactive-tab {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .interactive-tab-header {
+            background-color: #1f242c;
+            padding: 12px 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.2s;
+        }
+        .interactive-tab-header:hover {
+            background-color: #282e38;
+        }
+        .interactive-tab-content {
+            padding: 15px;
+            background-color: var(--bg-color);
+            display: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .interactive-tab.active .interactive-tab-content {
+            display: block;
+        }
+        .interactive-tab-header::after {
+            content: '📂';
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+        .interactive-tab.active .interactive-tab-header::after {
+            content: '📂';
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="timer-box" id="timer-box" style="display: none;">الوقت المتبقي: <span id="timer-display">60:00</span></div>
+
+    <header>
+        <img src="https://i.postimg.cc/H8J4gQj6/image.png" alt="لوجو أكاديمية مستر روبوت" class="logo">
+        <h1>أكاديمية مستر روبوت</h1>
+        <p>مهندس / أندرو مجدي</p>
+        <a href="https://youtube.com/@mrrobotacademy?si=OnsqGekQOfPy-_QL" target="_blank" class="btn btn-youtube">قناة اليوتيوب الرسمية</a>
+    </header>
+
+    <div class="container">
+
+        <section class="card" id="lessons-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>📚 المحاضرة والشرح التفاعلي</h2>
+                <span class="badge" id="lesson-progress">الدرس 1 من 40</span>
+            </div>
+            
+            <div id="lesson-content-area"></div>
+
+            <div class="nav-controls">
+                <button class="btn" id="prev-lesson-btn" onclick="navigateLesson(-1)">⬅ الدرس السابق</button>
+                <button class="btn" id="next-lesson-btn" onclick="navigateLesson(1)">الدرس التالي ➡</button>
+            </div>
+        </section>
+
+        <section id="quiz-setup" class="card">
+            <h2>📝 اختبار جافا سكريبت التفاعلي الشامل (50 سؤال)</h2>
+            <p>يرجى إدخال اسمك ثلاثي.</p>
+            <div class="input-group">
+                <label for="student-name-input">اسم الطالب / الطالبة:</label>
+                <input type="text" id="student-name-input" placeholder="اكتب اسمك الثلاثي هنا...">
+            </div>
+            <button class="btn" style="width: 100%; margin: 10px 0;" onclick="startQuiz()">ابدأ الاختبار التفاعلي الآن 🚀</button>
+        </section>
+
+        <section id="quiz-container" class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 id="question-title">السؤال الحالي:</h2>
+                <span class="badge" id="quiz-progress">السؤال 1 من 50</span>
+            </div>
+            
+            <div id="dynamic-quiz-area"></div>
+
+            <div id="feedback-area"></div>
+
+            <div class="nav-controls">
+                <button class="btn" id="prev-quiz-btn" onclick="navigateQuiz(-1)">السابق</button>
+                <button class="btn btn-check" id="check-ans-btn" onclick="checkCurrentAnswer()">التحقق من الإجابة 🔍</button>
+                <button class="btn" id="next-quiz-btn" onclick="navigateQuiz(1)">التالي</button>
+            </div>
+
+            <button type="button" class="btn" style="background-color: var(--success-color); width: 100%; margin-top: 25px;" onclick="submitQuiz()">تأكيد إنهاء الاختبار بالكامل وإرسال الإجابات ✔</button>
+        </section>
+
+        <section id="result-container" class="card">
+            <h2>🎉 نتيجة الاختبار النهائية</h2>
+            <p id="score-summary"></p>
+
+            <div class="certificate-box" id="certificate">
+                <h2>تقرير الأكاديمية الرسمي</h2>
+                <p>تقرير شامل بأن الطالب/الطالبة:</p>
+                <div class="student-name" id="cert-name">طالب أكاديمية مستر روبوت</div>
+                <p>قد أتم الواجبات والاختبار لـ <b>مبادئ لغة JavaScript الأساسية والتصحيح التفاعلي المطور</b></p>
+                <p id="cert-score">بدرجة: 100%</p>
+                <div style="margin-top: 30px; font-size: 0.9rem; color: #8892b0;">تم الاعتماد ومراجعة الأداء برمجياً بنجاح 🤖</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 25px;">
+                <button class="btn btn-whatsapp" onclick="shareToWhatsApp()">إرسال التقرير على الواتساب 📱</button>
+                <button class="btn" style="background-color: #6e7681;" onclick="location.reload()">إعادة الاختبار والدروس 🔄</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- أولاً: مصفوفة الشرح التفاعلي (40 نقطة فريدة مستخلصة من الأكواد المرفقة) ---
+        const lessonsData = [
+            {
+                title: "1. معامل النفي NOT (!) - عكس القيم المنطقية 🔄",
+                level: "Beginner",
+                code: `let isOpen = true;\nconsole.log(!isOpen);`,
+                concept: "معامل النفي (!) يقوم بعكس القيمة البوليانية؛ يحول true إلى false و false إلى true.",
+                realWorld: "مثل زر الإضاءة العكسي: إذا كان الضوء مفتوحًا (true) فإن الضغط على الزر يغلقه (!isOpen = false)",
+                breakdown: ["قمنا بتعريف متغير isOpen بقيمة true.", "استخدمنا معامل النفي ! لعكس القيمة.", "النتيجة النهائية هي false."],
+                mental: "علامة التعجب هي 'عاكس سحري' يقلب الحقيقة البرمجية رأسًا على عقب.",
+                mistake: "الخلط بين ! (نفي) و !== (مقارنة عدم مساواة) - كل منهما له استخدام مختلف.",
+                pro: "استخدم النفي لجعل الشروط أكثر قراءة، مثل if (!isClosed) بدلاً من if (isClosed === false)",
+                challenge: "جرب تغيير قيمة isOpen إلى false وشاهد كيف يصبح الناتج true."
+            },
+            {
+                title: "2. استخدام النفي مع الشرط if للتحقق من الحالات false 🚪",
+                level: "Beginner",
+                code: `let isLoggedIn = false;\nif (!isLoggedIn) {\n    console.log("Please log in first.");\n}`,
+                concept: "نستخدم !isLoggedIn للتحقق من أن المستخدم غير مسجل الدخول، أي أن الحالة false.",
+                realWorld: "مواقع الويب: إذا كان الزائر غير مسجل الدخول، نعرض له رسالة تسجيل الدخول.",
+                breakdown: ["المتغير isLoggedIn قيمته false.", "!isLoggedIN تعني 'ليس مسجلاً'، وتصبح true.", "بما أن الشرط true، يتم تنفيذ الكود وطباعة الرسالة."],
+                mental: "النفي يجعلنا نطرح السؤال بشكل طبيعي: 'إذا لم يكن مسجلاً' بدلاً من 'إذا كانت حالة التسجيل false'.",
+                mistake: "كتابة if (isLoggedIn = false) حيث = للتعيين وليس للمقارنة.",
+                pro: "استخدام النفي يجعل الكود يقرأ مثل اللغة العربية الطبيعية مما يسهل الفهم.",
+                challenge: "غير isLoggedIn إلى true وشاهد كيف لن يتم تنفيذ الكود."
+            },
+            {
+                title: "3. النفي مع النصوص الفارغة (Truthy و Falsy) 📝",
+                level: "Beginner",
+                code: `let username = "";\nif (!username) {\n    console.log("Username is empty.");\n}`,
+                concept: "النص الفارغ \"\" يعتبر قيمة falsy في JavaScript، لذا !username تصبح true.",
+                realWorld: "نموذج التسجيل: إذا ترك المستخدم حقل اسم المستخدم فارغًا، نعرض له تنبيه.",
+                breakdown: ["المتغير username يحمل نصًا فارغًا.", "JavaScript تعامل النص الفارغ كقيمة false.", "!username تعكسها لتصبح true، فيتم تنفيذ الشرط."],
+                mental: "القيم الفارغة (\"\", 0, null, undefined) كلها تعتبر false تلقائيًا في عالم JavaScript.",
+                mistake: "الاعتقاد بأن النص الفارغ هو قيمة true لأنه يحتوي على علامات تنصيص.",
+                pro: "استخدم !variable للتحقق من وجود قيمة بشكل سريع دون الحاجة لمقارنات معقدة.",
+                challenge: "اجعل username = 'Ahmed' وشاهد كيف لن يتم تنفيذ الشرط."
+            },
+            {
+                title: "4. دمج النفي مع AND (&&) للتحقق من شروط متعددة 🔐",
+                level: "Beginner",
+                code: `let hasTicket = true;\nlet isVip = false;\nif (hasTicket && !isVip) {\n    console.log("Access granted to standard seating.");\n}`,
+                concept: "نستخدم && مع !isVip للسماح لمن لديه تذكرة ولكنه ليس VIP بالدخول للمقاعد العادية.",
+                realWorld: "أنظمة حجز الطيران: يسمح لحامل التذكرة (ليس VIP) بالدخول للدرجة الاقتصادية.",
+                breakdown: ["hasTicket = true (يوجد تذكرة).", "isVip = false (ليس VIP) وبالتالي !isVip = true.", "كلا الشرطين true، فيتم تنفيذ الكود."],
+                mental: "&& يطلب كل شيء صحيح، والنفي يساعدنا في التعبير عن 'ليس' بسهولة.",
+                mistake: "وضع الأقواس بشكل خاطئ مثل !(hasTicket && isVip) مما يغير المعنى بالكامل.",
+                pro: "استخدم النفي مع AND لإنشاء شروط معقدة لكنها واضحة في المعنى.",
+                challenge: "اجعل isVip = true وشاهد كيف سيتم منع الوصول."
+            },
+            {
+                title: "5. نظام الأمان المتكامل: دمج النفي مع الشروط المتعددة 🛡️",
+                level: "Beginner",
+                code: `let isSystemOnline = true;\nlet hasAdminPrivileges = true;\nlet isPasswordExpired = false;\nif (isSystemOnline && hasAdminPrivileges && !isPasswordExpired) {\n    console.log("Full administrative access authorized.");\n}`,
+                concept: "ثلاثة شروط مترابطة: النظام متصل + صلاحيات مدير + كلمة المرور غير منتهية.",
+                realWorld: "أنظمة إدارة الشركات: لا يمكن الدخول إلا بتوفر كل الشروط الأمنية.",
+                breakdown: ["الشرط الأول: النظام متصل ✅", "الشرط الثاني: صلاحيات مدير موجودة ✅", "الشرط الثالث: كلمة المرور غير منتهية ✅", "جميع الشروط true → يتم منح الوصول."],
+                mental: "كل شرط يمثل قفلًا، و && يعني أنك تحتاج لفك جميع الأقفال للدخول.",
+                mistake: "نسيان استخدام && بين الشروط وكتابتها بفواصل مما يسبب أخطاء.",
+                pro: "هذا النوع من الشروط يستخدم في أنظمة المصارف والمواقع الحكومية للحماية القصوى.",
+                challenge: "اجعل isPasswordExpired = true وشاهد كيف سيتم رفض الوصول."
+            },
+            {
+                title: "6. قاعدة دي مورجان - نفي الجمل المركبة (قوانين المنطق) 📐",
+                level: "Beginner",
+                code: `let isAdult = true;\nlet hasParentalConsent = false;\nif (!(isAdult || hasParentalConsent)) {\n    console.log("Access denied. Restricted content.");\n}`,
+                concept: "!(A || B) تعني 'ليس A وليس B' - نفي أن يكون أحدهما صحيحًا يعني أن كلاهما خطأ.",
+                realWorld: "المحتوى المخصص للكبار: إذا كان المستخدم ليس بالغًا وليس لديه موافقة ولي الأمر → امنع الدخول.",
+                breakdown: ["isAdult = true, hasParentalConsent = false", "A || B = true || false = true", "!(true) = false → لا يتم تنفيذ الكود."],
+                mental: "القاعدة تقول: نفي 'أو' هو 'و' مع النفي: !(A || B) = !A && !B",
+                mistake: "الخلط بين !(A || B) و !A || !B - هما مختلفان تمامًا منطقيًا.",
+                pro: "حفظ قاعدة دي مورجان يساعدك في تبسيط الشروط المعقدة وجعلها أكثر وضوحًا.",
+                challenge: "اجعل كلا المتغيرين false وشاهد كيف سيتم تنفيذ الشرط."
+            },
+            {
+                title: "7. الشروط المتداخلة (Nested If) - نظام الصراف الآلي (ATM) 🏧",
+                level: "Beginner",
+                code: `let isCardValid = true;\nlet pinCode = 1234;\nlet accountBalance = 500;\nlet withdrawAmount = 200;\nif (isCardValid) {\n    if (pinCode === 1234) {\n        if (accountBalance >= withdrawAmount) {\n            console.log("تمت العملية بنجاح. الرجاء استلام المبلغ.");\n        } else {\n            console.log("عذرًا، الرصيد غير كافٍ.");\n        }\n    } else {\n        console.log("الرقم السري خاطئ. حاول مجددًا.");\n    }\n} else {\n    console.log("البطاقة غير صالحة أو منتهية.");\n}`,
+                concept: "شروط داخل شروط: نتحقق من صحة البطاقة أولاً، ثم الرقم السري، ثم الرصيد.",
+                realWorld: "أي جهاز صراف آلي: يتبع نفس التسلسل المنطقي لضمان أمان العملية.",
+                breakdown: ["المستوى 1: البطاقة صالحة ✅ → ندخل", "المستوى 2: الرقم السري صحيح ✅ → ندخل", "المستوى 3: الرصيد كافٍ ✅ → تتم العملية"],
+                mental: "مثل بوابة أمنية متعددة الطبقات، كل طبقة تفتح فقط إذا اجتزت التي قبلها.",
+                mistake: "ترتيب الشروط بشكل خاطئ (فحص الرصيد قبل البطاقة) يسبب أخطاء منطقية.",
+                pro: "الشروط المتداخلة مثالية للعمليات الأمنية، لكن الإفراط فيها يسبب 'هرم الجحيم'.",
+                challenge: "غير قيمة withdrawAmount إلى 600 وشاهد رسالة الرصيد غير كافٍ."
+            },
+            {
+                title: "8. مقدمة إلى حلقات التكرار for - العد التصاعدي 🔢",
+                level: "Beginner",
+                code: `for (let i = 1; i <= 5; i++) {\n    console.log("الرقم الحالي هو: " + i);\n}`,
+                concept: "for loop تتكون من 3 أجزاء: البداية (i=1)، الشرط (i<=5)، الزيادة (i++).",
+                realWorld: "عداد الحضور في الفصل: يعد من 1 إلى 5 ليحضر كل طالب.",
+                breakdown: ["i=1: اطبع 1 ثم زد i إلى 2", "i=2: اطبع 2 ثم زد i إلى 3", "i=3: اطبع 3 ثم زد i إلى 4", "i=4: اطبع 4 ثم زد i إلى 5", "i=5: اطبع 5 ثم زد i إلى 6 → الشرط i<=5 يفشل ونتوقف"],
+                mental: "الحلقة هي 'دور' أو 'لفة'، كل لفة ننفذ الأوامر ثم نزيد العداد.",
+                mistake: "نسيان i++ يؤدي إلى حلقة لا نهائية (infinite loop) تتسبب في تجمد المتصفح.",
+                pro: "استخدم let دائمًا في عداد الحلقة لتكون محصورة داخل الحلقة فقط.",
+                challenge: "غير الشرط إلى i <= 10 وشاهد الطباعة حتى 10."
+            },
+            {
+                title: "9. حلقات التكرار التنازلية (Decrement) - العد من أعلى إلى أسفل ⏬",
+                level: "Beginner",
+                code: `for (let i = 3; i >= 1; i--) {\n    console.log("متبقي: " + i);\n}\nconsole.log("انطلاق! 🚀");`,
+                concept: "نبدأ بعدد كبير وننقص باستخدام i-- حتى نصل إلى رقم معين.",
+                realWorld: "عداد تنازلي قبل انطلاق الصاروخ: 3, 2, 1, انطلاق!",
+                breakdown: ["i=3: اطبع 'متبقي: 3' ثم i-- تصبح 2", "i=2: اطبع 'متبقي: 2' ثم i-- تصبح 1", "i=1: اطبع 'متبقي: 1' ثم i-- تصبح 0", "الشرط i>=1 يفشل (0>=1? لا) → نخرج ونطبع 'انطلاق!'"],
+                mental: "التكرار التنازلي مفيد عندما تريد ترتيب تنازلي أو عمليات حذف من نهاية المصفوفة.",
+                mistake: "كتابة i++ بدلاً من i-- في الحلقة التنازلية.",
+                pro: "الحلقات التنازلية مثالية للمؤقتات وعدادات الإقلاع في الألعاب والتطبيقات.",
+                challenge: "غير البداية إلى 5 وشاهد العد من 5 إلى 1."
+            },
+            {
+                title: "10. دمج الشروط داخل الحلقات - طباعة الأعداد الزوجية فقط 🎯",
+                level: "Beginner",
+                code: `for (let i = 1; i <= 6; i++) {\n    if (i % 2 === 0) {\n        console.log("رقم زوجي: " + i);\n    }\n}`,
+                concept: "نستخدم if داخل الحلقة لتصفية المخرجات - نطبع فقط الأعداد التي تحقق الشرط.",
+                realWorld: "مراجعة كشوف الدرجات: نطبع فقط أسماء الطلاب الناجحين (درجة >= 50).",
+                breakdown: ["i=1: 1%2=1 ≠0 → لا تطبع", "i=2: 2%2=0 → اطبع 'رقم زوجي: 2'", "i=3: لا تطبع", "i=4: اطبع", "i=5: لا تطبع", "i=6: اطبع"],
+                mental: "الحلقة تدور على كل الأرقام، والشرط يقرر أيها 'يستحق' الطباعة.",
+                mistake: "نسيان علامة === في المقارنة وكتابة = (تعيين) بدلاً منها.",
+                pro: "i % 2 === 0 هي الطريقة القياسية لفحص الزوجية في جميع لغات البرمجة.",
+                challenge: "غير الشرط إلى i % 2 !== 0 لطباعة الأعداد الفردية."
+            },
+            {
+                title: "11. نظام المحاولات المحدودة - عداد المحاولات وإيقاف التشغيل ⚠️",
+                level: "Beginner",
+                code: `for (let attempt = 1; attempt <= 3; attempt++) {\n    console.log("المحاولة رقم " + attempt + ": كلمة المرور خاطئة ❌");\n    if (attempt === 3) {\n        console.log("🚨 تنبيه: هذه كانت المحاولة الأخيرة، تم قفل الحساب!");\n    }\n}`,
+                concept: "تحديد عدد محاولات (3) ثم تنفيذ إجراء خاص عند الوصول للمحاولة الأخيرة.",
+                realWorld: "أنظمة تسجيل الدخول: تسمح بـ 3 محاولات خاطئة ثم تقفل الحساب.",
+                breakdown: ["attempt=1: اطبع محاولة 1", "attempt=2: اطبع محاولة 2", "attempt=3: اطبع محاولة 3 ثم اكتشف أن attempt===3 فاطبع تنبيه القفل"],
+                mental: "الحلقة تحسب المحاولات، والشرط يراقب إذا كنا في المحاولة الأخيرة.",
+                mistake: "وضع الشرط outside الحلقة مما يجعله يعمل مرة واحدة فقط.",
+                pro: "هذا النمط يستخدم في أنظمة المصارف والهواتف لحماية الحسابات من الاختراق.",
+                challenge: "غير عدد المحاولات إلى 5 وأضف تنبيهًا عند المحاولة 5."
+            },
+            {
+                title: "12. مراقبة الشحن - حلقة مع شرط حد أقصى 🔋",
+                level: "Beginner",
+                code: `for (let battery = 95; battery <= 100; battery++) {\n    console.log("نسبة الشحن الحالية: " + battery + "% 🔋");\n    if (battery === 100) {\n        console.log("🚨 تنبيه: اكتمل الشحن! يرجى فصل الشاحن.");\n    }\n}`,
+                concept: "نتابع الشحن من 95% إلى 100% ونصدر تنبيهًا عند الاكتمال.",
+                realWorld: "الهواتف الذكية: تعرض نسبة الشحن وتنبه عند 100% لحماية البطارية.",
+                breakdown: ["battery=95: اطبع 95%", "battery=96: اطبع 96%", "...", "battery=100: اطبع 100% ثم اكتشف أن battery===100 فاطبع تنبيه الفصل"],
+                mental: "نراقب قيمة متغيرة تتغير مع كل لفة حتى تصل للقيمة المستهدفة.",
+                mistake: "كتابة شرط battery = 100 (تعيين) بدلاً من battery === 100 (مقارنة).",
+                pro: "هذا النمط مثالي لتطبيقات إنترنت الأشياء (IoT) والأجهزة الذكية.",
+                challenge: "غير البداية إلى 98 والنهاية إلى 105 وشاهد ماذا يحدث."
+            },
+            {
+                title: "13. نظام التحكم في درجة الحرارة - شروط متعددة داخل الحلقة 🌡️",
+                level: "Beginner",
+                code: `for (let temp = 20; temp <= 25; temp++) {\n    console.log("درجة حرارة الغرفة الحالية: " + temp + "°C");\n    if (temp === 22) {\n        console.log("💡 نظام ذكي: تم الوصول للدرجة المثالية، تقليل سرعة المروحة.");\n    }\n    if (temp === 25) {\n        console.log("🚨 نظام ذكي: الحرارة مرتفعة! تشغيل وضع التبريد السريع.");\n    }\n}`,
+                concept: "نراقب درجة الحرارة ونتخذ إجراءات مختلفة عند درجات محددة.",
+                realWorld: "مكيفات الهواء الذكية: تتحكم في سرعة المروحة حسب درجة الحرارة.",
+                breakdown: ["temp=20,21: تطبع الحرارة فقط", "temp=22: تطبع + تنبيه الدرجة المثالية", "temp=23,24: تطبع فقط", "temp=25: تطبع + تنبيه التبريد السريع"],
+                mental: "شروط متعددة داخل الحلقة تسمح باستجابات مختلفة لنفس المتغير في أوقات مختلفة.",
+                mistake: "استخدام else if بدلاً من if المنفصلة مما يمنع تنفيذ أكثر من شرط.",
+                pro: "هذا النمط يستخدم في أنظمة المنازل الذكية والسيارات الحديثة.",
+                challenge: "أضف شرطًا عند temp === 18 لتشغيل التدفئة."
+            },
+            {
+                title: "14. المصفوفات (Arrays) - حاويات البيانات المتعددة 📦",
+                level: "Beginner",
+                code: `let fruits = ["تفاح", "موز", "برتقال"];\nconsole.log(fruits);\nconsole.log(fruits[0]);\nconsole.log(fruits[1]);`,
+                concept: "المصفوفة تخزن قائمة من العناصر بين قوسين معقوفين []، وكل عنصر له رقم (index) يبدأ من 0.",
+                realWorld: "قائمة المشتريات في تطبيق سوبرماركت: تفاح، موز، برتقال.",
+                breakdown: ["أنشأنا مصفوفة fruits بثلاثة عناصر.", "fruits[0] يصل للعنصر الأول 'تفاح'", "fruits[1] يصل للعنصر الثاني 'موز'", "طباعة المصفوفة كاملة تظهر كل العناصر."],
+                mental: "المصفوفة مثل رف الكتب، كل كتاب له مكان محدد، والمكان يبدأ من رقم صفر.",
+                mistake: "الاعتقاد بأن أول عنصر رقمه 1 - في البرمجة أول عنصر دائمًا رقمه 0.",
+                pro: "استخدم المصفوفات لتجميع البيانات المتشابهة مثل قوائم الطلاب أو المنتجات.",
+                challenge: "أضف عنصرًا رابعًا 'عنب' إلى المصفوفة واطبعه."
+            },
+            {
+                title: "15. خاصية length - معرفة عدد عناصر المصفوفة 📏",
+                level: "Beginner",
+                code: `let friends = ["أحمد", "عمر", "علي", "سارة"];\nconsole.log("عدد أصدقائي هو: " + friends.length);\nconsole.log("الصديق المختار هو: " + friends[1]);`,
+                concept: "length تعطينا عدد العناصر في المصفوفة، وتبدأ من 1 وليس من 0.",
+                realWorld: "تطبيق جهات الاتصال: يعرض عدد جهات الاتصال المحفوظة.",
+                breakdown: ["friends.length = 4 (عدد الأصدقاء)", "friends[1] = 'عمر' (العنصر الثاني)", "نطبع العدد ثم الاسم المختار"],
+                mental: "length تخبرك 'كم عنصرًا لديك'، بينما index يحدد 'أين يوجد العنصر'.",
+                mistake: "الخلط بين طول المصفوفة وآخر index - آخر index هو length-1.",
+                pro: "استخدم length دائمًا في حلقات التكرار لتحديد متى تتوقف (i < array.length).",
+                challenge: "أضف صديقًا خامسًا وشاهد كيف يتغير العدد."
+            },
+            {
+                title: "16. التكرار على المصفوفة باستخدام for الكلاسيكية 🔄",
+                level: "Beginner",
+                code: `let shoppingList = ["حليب", "خبز", "بيض"];\nfor (let i = 0; i < shoppingList.length; i++) {\n    console.log("شراء: " + shoppingList[i]);\n}`,
+                concept: "نستخدم الحلقة مع العداد i للوصول لكل عنصر في المصفوفة باستخدام shoppingList[i].",
+                realWorld: "تطبيق تذوقر: يمر على كل منتج في السلة ويظهر للمستخدم.",
+                breakdown: ["i=0: shoppingList[0]='حليب' → اطبع 'شراء: حليب'", "i=1: shoppingList[1]='خبز' → اطبع 'شراء: خبز'", "i=2: shoppingList[2]='بيض' → اطبع 'شراء: بيض'", "i=3: i < length? 3<3? لا → نتوقف"],
+                mental: "المتغير i يتحول إلى 'مؤشر' يزور كل عنصر في المصفوفة واحدًا تلو الآخر.",
+                mistake: "كتابة i <= shoppingList.length بدلاً من < مما يسبب خطأ في آخر عنصر.",
+                pro: "هذه هي الطريقة التقليدية والأسرع للتكرار على المصفوفات.",
+                challenge: "أضف 'تفاح' إلى المصفوفة وشاهد التكرار مع العنصر الجديد."
+            },
+            {
+                title: "17. التكرار على المصفوفة باستخدام for...of (الطريقة الحديثة) ✨",
+                level: "Beginner",
+                code: `let shoppingList = ["حليب", "خبز", "بيض", "تفاح"];\nfor (let item of shoppingList) {\n    if (item.length >= 4) {\n        console.log("منتج باسم طويل: " + item);\n    } else {\n        console.log("منتج باسم قصير: " + item);\n    }\n}`,
+                concept: "for...of تعطيك العنصر مباشرة دون الحاجة لاستخدام index أو التعامل مع length.",
+                realWorld: "مراجعة الطلبات: تفحص كل منتج وتصنفه حسب طول اسمه.",
+                breakdown: ["item='حليب' → length=4 → 'منتج باسم طويل'", "item='خبز' → length=3 → 'منتج باسم قصير'", "item='بيض' → length=3 → 'قصير'", "item='تفاح' → length=4 → 'طويل'"],
+                mental: "for...of مثل 'خذ كل عنصر بمفرده واعمل عليه' دون تعقيدات العداد.",
+                mistake: "استخدام for...of إذا كنت بحاجة لرقم العنصر (index) - ستحتاج للطريقة التقليدية.",
+                pro: "for...of هي الأكثر قراءة ووضوحًا عندما تريد التعامل مع العناصر فقط.",
+                challenge: "غير الشرط إلى length === 3 لطباعة المنتجات ذات الثلاثة أحرف فقط."
+            },
+            {
+                title: "18. تحليل البيانات - عد الناجحين والراسبين باستخدام المصفوفات 📊",
+                level: "Beginner",
+                code: `let grades = [30, 55, 80, 45, 90];\nlet success = 0;\nlet fail = 0;\nfor (let i = 0; i < grades.length; i++) {\n    if (grades[i] >= 50) {\n        console.log("ناجح: " + grades[i]);\n        success++;\n    } else {\n        console.log("ساقط: " + grades[i]);\n        fail++;\n    }\n}\nconsole.log("عدد الناجحين: " + success);\nconsole.log("عدد الساقطين: " + fail);`,
+                concept: "نستخدم عدادين success و fail لتجميع الإحصائيات أثناء التكرار على المصفوفة.",
+                realWorld: "نظام إدارة المدارس: يحسب عدد الطلاب الناجحين والراسبين تلقائيًا.",
+                breakdown: ["30<50 → ساقط, fail=1", "55≥50 → ناجح, success=1", "80≥50 → ناجح, success=2", "45<50 → ساقط, fail=2", "90≥50 → ناجح, success=3", "الناتج: نجاح=3, رسوب=2"],
+                mental: "العدادات هي 'أكياس تجميع' نضع فيها كل مرة نجد عنصرًا يحقق الشرط.",
+                mistake: "نسيان تهيئة العدادين بالقيمة 0 قبل الحلقة.",
+                pro: "هذا النمط يستخدم في تحليل البيانات والإحصائيات والذكاء الاصطناعي.",
+                challenge: "أضف درجة جديدة 100 وشاهد كيف يتغير العداد."
+            },
+            {
+                title: "19. حساب المتوسط الحسابي للدرجات باستخدام المجموع التراكمي ➕",
+                level: "Beginner",
+                code: `let grades = [30, 55, 80, 45, 90];\nlet sum = 0;\nfor (let i = 0; i < grades.length; i++) {\n    sum += grades[i];\n}\nlet avg = sum / grades.length;\nconsole.log("المتوسط = " + avg);`,
+                concept: "نستخدم sum += grades[i] لتجميع كل الدرجات ثم نقسم على عددها للحصول على المتوسط.",
+                realWorld: "أنظمة التقييم: حساب المعدل التراكمي للطلاب في نهاية الفصل الدراسي.",
+                breakdown: ["sum=0+30=30", "sum=30+55=85", "sum=85+80=165", "sum=165+45=210", "sum=210+90=300", "avg=300/5=60"],
+                mental: "المتغير sum مثل 'حصالة' نجمع فيها كل القيم، ثم نقسم على العدد.",
+                mistake: "نسيان قسمة المجموع على length، أو استخدام length-1 بدلاً من length.",
+                pro: "حساب المتوسط من أهم العمليات الإحصائية في تحليل البيانات وعلوم الحاسب.",
+                challenge: "أضف درجة 100 جديدة وأعد حساب المتوسط."
+            },
+            {
+                title: "20. تصنيف التقديرات باستخدام else if المتسلسل داخل الحلقة 🎓",
+                level: "Beginner",
+                code: `let grades = [30, 55, 80, 45, 90];\nlet sum = 0;\nfor (let i = 0; i < grades.length; i++) {\n    sum += grades[i];\n    if (grades[i] >= 85) {\n        console.log(grades[i] + " : ممتاز");\n    } else if (grades[i] >= 70) {\n        console.log(grades[i] + " : جيد جداً");\n    } else if (grades[i] >= 50) {\n        console.log(grades[i] + " : مقبول");\n    } else {\n        console.log(grades[i] + " : ساقط");\n    }\n}\nlet avg = sum / grades.length;\nconsole.log("المتوسط = " + avg);`,
+                concept: "نصنف كل درجة إلى تقدير (ممتاز/جيد جداً/مقبول/ساقط) باستخدام سلسلة else if.",
+                realWorld: "شهادات التقدير الجامعية: تحويل الدرجات العددية إلى رموز تقدير.",
+                breakdown: ["30 → ساقط", "55 → مقبول", "80 → جيد جداً", "45 → ساقط", "90 → ممتاز", "ثم حساب المتوسط"],
+                mental: "السلم التقديري: كل درجة تقع في 'منزلة' معينة تحدد تقديرها.",
+                mistake: "ترتيب الشروط بشكل خاطئ (مثلاً فحص >=50 قبل >=85) سيصنف الجميع مقبول.",
+                pro: "رتب الشروط دائمًا من الأعلى إلى الأقل (85 ثم 70 ثم 50) لضمان صحة التصنيف.",
+                challenge: "أضف درجة 95 وشاهد كيف تصنف كممتاز."
+            },
+            {
+                title: "21. الجمع بين جميع المفاهيم - تطبيق شامل على نظام الدرجات 🏆",
+                level: "Intermediate",
+                code: `let grades = [30, 55, 80, 45, 90];\nlet success = 0;\nlet fail = 0;\nlet sum = 0;\nfor (let i = 0; i < grades.length; i++) {\n    sum += grades[i];\n    if (grades[i] >= 50) {\n        console.log("ناجح: " + grades[i]);\n        success++;\n        if (grades[i] >= 85) {\n            console.log("   → تقدير: ممتاز");\n        } else if (grades[i] >= 70) {\n            console.log("   → تقدير: جيد جداً");\n        } else {\n            console.log("   → تقدير: مقبول");\n        }\n    } else {\n        console.log("ساقط: " + grades[i]);\n        fail++;\n    }\n}\nlet avg = sum / grades.length;\nconsole.log("عدد الناجحين: " + success);\nconsole.log("عدد الساقطين: " + fail);\nconsole.log("المتوسط = " + avg);`,
+                concept: "تطبيق متكامل يجمع: الحلقات + الشروط + العدادات + حساب المتوسط + التصنيف.",
+                realWorld: "نظام إدارة تعليمي متكامل (LMS) يحلل أداء الفصل الدراسي.",
+                breakdown: ["نحسب المجموع", "نصنف نجاح/رسوب", "داخل الناجحين نصنف التقدير", "نحسب العدادين", "نحسب المتوسط"],
+                mental: "القوة الحقيقية للبرمجة تكمن في دمج المفاهيم المختلفة لحل مشكلة متكاملة.",
+                mistake: "جعل الكود معقدًا جدًا بحيث يصعب قراءته - استخدم التعليقات والتسمية الواضحة.",
+                pro: "هذا التطبيق يحاكي أنظمة حقيقية تستخدمها المدارس والجامعات حول العالم.",
+                challenge: "أضف شرطًا للدرجات >= 95 لطباعة 'تقدير: ممتاز مع مرتبة الشرف'."
+            },
+            {
+                title: "22. فهم الـ Truthy و Falsy في JavaScript 🧠",
+                level: "Beginner",
+                code: `let username = "";\nif (!username) {\n    console.log("Username is empty.");\n}`,
+                concept: "JavaScript تعتبر بعض القيم 'falsy' (false) في السياقات المنطقية: '', 0, null, undefined, false, NaN.",
+                realWorld: "التحقق من إدخالات المستخدم: التأكد من عدم ترك الحقول فارغة قبل إرسال النموذج.",
+                breakdown: ["القيم الفارغة: النص الفارغ '', الرقم 0, القيمة null", "كل هذه تعامل كـ false تلقائيًا", "!username تعني 'إذا كان اسم المستخدم فارغًا'"],
+                mental: "القيم 'الفارغة' أو 'الصفرية' تعتبر كذبة (false)، وكل شيء آخر هو حقيقة (true).",
+                mistake: "الاعتقاد بأن النص 'false' (ككلمة) هو قيمة falsy - إنه نص، لذا هو truthy.",
+                pro: "استخدم هذه الخاصية لكتابة كود نظيف: if (!username) بدلاً من if (username === '')",
+                challenge: "جرب القيم: 0, null, undefined, 'Hello' وشاهد أيها truthy وأيها falsy."
+            },
+            {
+                title: "23. الفرق بين النفي ! ومقارنة عدم المساواة !== ⚡",
+                level: "Beginner",
+                code: `let x = 5;\nconsole.log(!x); // false\nconsole.log(x !== 5); // false`,
+                concept: "! تعكس القيمة البوليانية، بينما !== تقارن إذا كانت القيمتان مختلفتين.",
+                realWorld: "! تفيد للتحقق من 'ليس موجودًا'، !== تفيد للتحقق من 'لا يساوي قيمة محددة'.",
+                breakdown: ["!5: 5 هي قيمة truthy فتصبح false", "5 !== 5: 5 لا تساوي 5؟ الجواب false (لأنهما متساويان)"],
+                mental: "! تقول 'أعكس الحقيقة'، !== تقول 'هل الاثنان مختلفان؟'",
+                mistake: "الخلط بين !value و value !== true - النتيجة قد تكون مختلفة.",
+                pro: "استخدم ! مع البوليانات، و !== مع المقارنات الرقمية والنصية.",
+                challenge: "جرب !0 و 0 !== 0 وشاهد الفرق في الناتج."
+            },
+            {
+                title: "24. الشروط المتداخلة العميقة - نظام الدخول المتعدد الطبقات 🏰",
+                level: "Intermediate",
+                code: `let hasTicket = true;\nlet isVip = false;\nif (hasTicket) {\n    if (!isVip) {\n        console.log("Standard seating");\n    } else {\n        console.log("VIP seating");\n    }\n} else {\n    console.log("No entry");\n}`,
+                concept: "شروط متداخلة تسمح بتفريع معقد للقرارات حسب توفر عدة عوامل.",
+                realWorld: "بوابات دخول الملاعب: تذكرة؟ نعم → VIP؟ نعم → دخل VIP، لا → دخل عادي.",
+                breakdown: ["المستوى 1: هل يوجد تذكرة؟", "نعم → المستوى 2: هل هو VIP؟", "لا → مقاعد عادية", "نعم → مقاعد VIP"],
+                mental: "كل مستوى من التداخل يضيف دقة وتفصيلاً للقرار النهائي.",
+                mistake: "تداخل كثير من الشروط يجعل الكود مثل 'هرم الجحيم' ويصعب صيانته.",
+                pro: "حاول ألا تتجاوز 3 مستويات من التداخل، وإلا استخدم دوال منفصلة.",
+                challenge: "أضف مستوى ثالث: فحص العمر (تحت 12 → مقاعد عائلية)."
+            },
+            {
+                title: "25. الحلقات المتداخلة (Nested Loops) - مفهوم متقدم 🔄🔄",
+                level: "Intermediate",
+                code: `for (let i = 1; i <= 3; i++) {\n    console.log("خارجي: " + i);\n    for (let j = 1; j <= 2; j++) {\n        console.log("   داخلي: " + j);\n    }\n}`,
+                concept: "حلقة داخل حلقة: لكل دورة من الحلقة الخارجية، تكتمل الحلقة الداخلية بالكامل.",
+                realWorld: "جدول الضرب: لكل رقم (خارجي) نضربه في الأرقام 1-10 (داخلي).",
+                breakdown: ["i=1: ادخل → j=1,2 → اطبع داخلي مرتين", "i=2: ادخل → j=1,2 → اطبع داخلي مرتين", "i=3: ادخل → j=1,2 → اطبع داخلي مرتين"],
+                mental: "الحلقة الخارجية 'الوتيرة البطيئة'، والداخلية 'الوتيرة السريعة' التي تنتهي عدة مرات.",
+                mistake: "استخدام نفس المتغير i في الحلقتين مما يسبب تداخلًا وتوقف الحلقات.",
+                pro: "الحلقات المتداخلة ضرورية للتعامل مع المصفوفات ثنائية الأبعاد (جداول).",
+                challenge: "اجعل الحلقة الداخلية تنتهي عند 3 بدلاً من 2."
+            },
+            {
+                title: "26. استخدام break للخروج من الحلقة مبكرًا 🛑",
+                level: "Beginner",
+                code: `for (let i = 1; i <= 10; i++) {\n    if (i === 5) {\n        console.log("وصلنا للرقم 5، توقف!");\n        break;\n    }\n    console.log(i);\n}`,
+                concept: "break ينهي الحلقة فورًا بمجرد استيفاء شرط معين، ولا يكمل باقي الدورات.",
+                realWorld: "البحث في قائمة: بمجرد أن تجد العنصر المطلوب، توقف عن البحث.",
+                breakdown: ["i=1: اطبع 1", "i=2: اطبع 2", "i=3: اطبع 3", "i=4: اطبع 4", "i=5: اطبع رسالة ثم break → نخرج ولا نطبع 6-10"],
+                mental: "break مثل 'مخرج طوارئ' ينهي الحلقة فورًا دون انتظار انتهاء عدد دوراتها.",
+                mistake: "وضع break خارج حلقة مما يسبب خطأ SyntaxError.",
+                pro: "استخدم break لتحسين أداء الحلقات الطويلة عندما تجد ما تبحث عنه مبكرًا.",
+                challenge: "غير الشرط إلى i === 3 وشاهد كم عددًا سيتم طباعته."
+            },
+            {
+                title: "27. استخدام continue لتخطي دورة معينة ⏩",
+                level: "Beginner",
+                code: `for (let i = 1; i <= 5; i++) {\n    if (i === 3) {\n        console.log("نتخطى الرقم 3");\n        continue;\n    }\n    console.log(i);\n}`,
+                concept: "continue يتخطى بقية الأوامر في الدورة الحالية وينتقل للدورة التالية.",
+                realWorld: "تصفية البيانات: تخطي العناصر غير المرغوب فيها دون إيقاف المعالجة.",
+                breakdown: ["i=1: اطبع 1", "i=2: اطبع 2", "i=3: اطبع 'نتخطى' ثم continue → لا تطبع 3", "i=4: اطبع 4", "i=5: اطبع 5"],
+                mental: "continue مثل 'تخطي هذه اللفة، وانتقل للي بعدها' دون إنهاء السباق.",
+                mistake: "الخلط بين break و continue - break يوقف الكل، continue يتخطى دورة فقط.",
+                pro: "continue مثالي لتخطي القيم التي لا تريد معالجتها (مثل الأعداد الفردية).",
+                challenge: "غير الشرط إلى i % 2 === 0 لتخطي الأعداد الزوجية فقط."
+            },
+            {
+                title: "28. التعامل مع المصفوفات ثنائية الأبعاد (Arrays of Arrays) 🧩",
+                level: "Intermediate",
+                code: `let matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];\nfor (let i = 0; i < matrix.length; i++) {\n    for (let j = 0; j < matrix[i].length; j++) {\n        console.log("العنصر [" + i + "][" + j + "] = " + matrix[i][j]);\n    }\n}`,
+                concept: "مصفوفة تحتوي على مصفوفات - مثل جدول ذو صفوف وأعمدة.",
+                realWorld: "جداول Excel: كل صف يحتوي على عدة أعمدة، نستخدم حلقتين متداخلتين للوصول لكل خلية.",
+                breakdown: ["i=0: j=0,1,2 → اطبع عناصر الصف الأول", "i=1: j=0,1,2 → اطبع عناصر الصف الثاني", "i=2: j=0,1,2 → اطبع عناصر الصف الثالث"],
+                mental: "المصفوفة ثنائية الأبعاد هي 'رف فيه أدراج، وكل درج فيه أقسام'.",
+                mistake: "نسيان أن كل صف يمكن أن يكون طوله مختلفًا (مصفوفة غير منتظمة).",
+                pro: "هذه البنية أساسية في معالجة الصور وعلوم البيانات والألعاب.",
+                challenge: "اطبع فقط العناصر الموجودة على القطر الرئيسي (i === j)."
+            },
+            {
+                title: "29. التحقق من وجود عنصر في المصفوفة باستخدام includes 🔍",
+                level: "Beginner",
+                code: `let fruits = ["تفاح", "موز", "برتقال"];\nif (fruits.includes("موز")) {\n    console.log("الموز موجود في القائمة!");\n}`,
+                concept: "method includes() تفحص إذا كان العنصر موجودًا في المصفوفة وتعيد true/false.",
+                realWorld: "البحث عن منتج في سلة التسوق: هل يوجد خبز؟",
+                breakdown: ["includes('موز') يبحث في المصفوفة", "يجد 'موز' في المكان الأول → يعيد true", "نفذ الكود واطبع رسالة التأكيد"],
+                mental: "includes مثل سؤال: 'هل هذا العنصر ضمن المجموعة؟' - الجواب نعم أو لا.",
+                mistake: "الاعتقاد بأن includes حساس لحالة الأحرف - 'موز' مختلف عن 'موز'.",
+                pro: "includes هي الطريقة الأسهل والأكثر قراءة للتحقق من الوجود.",
+                challenge: "افحص وجود 'عنب' وشاهد كيف لن يتم تنفيذ الكود."
+            },
+            {
+                title: "30. إضافة عنصر إلى المصفوفة باستخدام push ➕",
+                level: "Beginner",
+                code: `let fruits = ["تفاح", "موز"];\nfruits.push("برتقال");\nconsole.log(fruits);`,
+                concept: "push() يضيف عنصرًا جديدًا إلى نهاية المصفوفة ويزيد طولها بمقدار 1.",
+                realWorld: "إضافة منتج جديد إلى سلة المشتريات أثناء التسوق.",
+                breakdown: ["fruits كانت تحتوي على عنصرين", "push('برتقال') يضيف العنصر الثالث", "المصفوفة الآن: ['تفاح', 'موز', 'برتقال']"],
+                mental: "push مثل 'صف طابورًا' - العنصر الجديد يأتي آخر الكل.",
+                mistake: "استخدام push بدون أقواس fruits.push برتقال (بدون علامات تنصيص).",
+                pro: "push هي الطريقة الأكثر شيوعًا لإضافة العناصر ديناميكيًا للمصفوفات.",
+                challenge: "أضف عنصرين جديدين باستخدام push مرتين."
+            },
+            {
+                title: "31. إزالة آخر عنصر من المصفوفة باستخدام pop ➖",
+                level: "Beginner",
+                code: `let fruits = ["تفاح", "موز", "برتقال"];\nlet last = fruits.pop();\nconsole.log(last);\nconsole.log(fruits);`,
+                concept: "pop() يزيل آخر عنصر من المصفوفة ويعيد العنصر الذي تمت إزالته.",
+                realWorld: "نظام 'تراجع' (Undo) في التطبيقات: إزالة آخر عملية.",
+                breakdown: ["fruits تحتوي على 3 عناصر", "pop() يزيل 'برتقال' ويعيده", "last = 'برتقال'", "fruits الآن: ['تفاح', 'موز']"],
+                mental: "pop مثل 'أخرج آخر عنصر من الصف' - تعطيك إياه وتزيله من القائمة.",
+                mistake: "نسيان تخزين القيمة المرتجعة إذا كنت بحاجة إليها.",
+                pro: "استخدم pop مع while لتفريغ مصفوفة كاملة: while(arr.length) arr.pop();",
+                challenge: "استخدم pop مرتين وشاهد ما سيحدث."
+            },
+            {
+                title: "32. إزالة أول عنصر من المصفوفة باستخدام shift ⬅️",
+                level: "Beginner",
+                code: `let fruits = ["تفاح", "موز", "برتقال"];\nlet first = fruits.shift();\nconsole.log(first);\nconsole.log(fruits);`,
+                concept: "shift() يزيل أول عنصر من المصفوفة ويعيده، وجميع العناصر تتقدم خطوة للأمام.",
+                realWorld: "نظام طابور الانتظار: إزالة أول شخص من الطابور.",
+                breakdown: ["fruits تحتوي على 3 عناصر", "shift() يزيل 'تفاح' ويعيده", "first = 'تفاح'", "fruits الآن: ['موز', 'برتقال']"],
+                mental: "shift مثل 'إخراج أول العناصر من الصف' - الباقي يتقدم مكانًا.",
+                mistake: "الخلط بين pop (آخر عنصر) و shift (أول عنصر).",
+                pro: "shift أقل كفاءة من pop لأنها تعيد ترقيم باقي العناصر.",
+                challenge: "استخدم shift مرتين وشاهد المصفوفة الناتجة."
+            },
+            {
+                title: "33. إضافة عنصر إلى بداية المصفوفة باستخدام unshift ➕➡️",
+                level: "Beginner",
+                code: `let fruits = ["موز", "برتقال"];\nfruits.unshift("تفاح");\nconsole.log(fruits);`,
+                concept: "unshift() يضيف عنصرًا جديدًا في بداية المصفوفة ويحرك الباقي للخلف.",
+                realWorld: "إضافة عنصر لأول قائمة مهام (أولوية عالية).",
+                breakdown: ["fruits تحتوي على عنصرين", "unshift('تفاح') يضيف 'تفاح' في البداية", "المصفوفة الآن: ['تفاح', 'موز', 'برتقال']"],
+                mental: "unshift مثل 'أدخل نفسك أول الطابور' - الباقي يتأخر خطوة.",
+                mistake: "الخلط بين push (نهاية) و unshift (بداية).",
+                pro: "استخدم unshift لإضافة عناصر ذات أولوية عالية للمصفوفات.",
+                challenge: "أضف عنصرين باستخدام unshift متتاليين."
+            },
+            {
+                title: "34. البحث عن موقع عنصر باستخدام indexOf 📍",
+                level: "Beginner",
+                code: `let fruits = ["تفاح", "موز", "برتقال"];\nlet position = fruits.indexOf("موز");\nconsole.log("الموز موجود في الخانة: " + position);`,
+                concept: "indexOf() يعيد رقم أول عنصر يطابق القيمة المطلوبة، أو -1 إذا لم يجده.",
+                realWorld: "معرفة ترتيب منتج معين في قائمة المفضلة.",
+                breakdown: ["indexOf('موز') يبحث عن 'موز'", "يجده في الخانة رقم 1", "position = 1", "إذا كان العنصر غير موجود، يعيد -1"],
+                mental: "indexOf مثل 'أخبرني في أي صف يقف هذا الشخص' - إذا لم يجده، يعيد -1.",
+                mistake: "نسيان أن الترقيم يبدأ من 0، لذا العنصر الأول هو index 0.",
+                pro: "استخدم indexOf مع includes للتحقق من الوجود أولاً ثم معرفة المكان.",
+                challenge: "ابحث عن 'عنب' غير موجود وشاهد الناتج -1."
+            },
+            {
+                title: "35. نسخ المصفوفات باستخدام spread operator (...) 📋",
+                level: "Intermediate",
+                code: `let original = [1, 2, 3];\nlet copy = [...original];\ncopy.push(4);\nconsole.log("الأصلية:", original);\nconsole.log("النسخة:", copy);`,
+                concept: "spread operator (...) يفرد عناصر المصفوفة ويسمح بإنشاء نسخة جديدة مستقلة.",
+                realWorld: "عمل نسخة احتياطية من البيانات قبل التعديل عليها.",
+                breakdown: ["[...original] يعني 'خذ كل عناصر original وافردها في مصفوفة جديدة'", "copy هي مصفوفة مستقلة", "تعديل copy لا يؤثر على original"],
+                mental: "spread مثل 'آلة تصوير' تنسخ محتويات المصفوفة إلى مصفوفة جديدة.",
+                mistake: "الاعتقاد أن copy = original يخلق نسخة - هذا يخلق مرجعًا وليس نسخة.",
+                pro: "spread operator هو أفضل طريقة لعمل نسخة سطحية (shallow copy) من المصفوفات.",
+                challenge: "حاول تعديل original بعد نسخها وشاهد هل تتأثر copy؟"
+            },
+            {
+                title: "36. دمج مصفوفتين باستخدام spread operator 🔗",
+                level: "Intermediate",
+                code: `let fruits = ["تفاح", "موز"];\nlet vegetables = ["جزر", "خيار"];\nlet food = [...fruits, ...vegetables];\nconsole.log(food);`,
+                concept: "نستخدم spread operator لدمج مصفوفتين أو أكثر في مصفوفة واحدة جديدة.",
+                realWorld: "دمج قائمة منتجات من عدة أقسام في قائمة واحدة موحدة.",
+                breakdown: ["...fruits يفرد 'تفاح','موز'", "...vegetables يفرد 'جزر','خيار'", "نضعهما في مصفوفة جديدة → ['تفاح','موز','جزر','خيار']"],
+                mental: "spread يفتح 'الصناديق' ويخرج محتوياتها لتتجمع في صندوق واحد كبير.",
+                mistake: "كتابة [fruits, vegetables] بدلاً من [...fruits, ...vegetables] ينتج مصفوفة داخل مصفوفة.",
+                pro: "هذه الطريقة لا تعدل المصفوفات الأصلية، مما يحافظ على البيانات.",
+                challenge: "أضف مصفوفة ثالثة 'dairy' وادمجها مع الباقي."
+            },
+            {
+                title: "37. استخدام forEach للتكرار على المصفوفات 🔄✨",
+                level: "Beginner",
+                code: `let fruits = ["تفاح", "موز", "برتقال"];\nfruits.forEach(function(item, index) {\n    console.log(index + ": " + item);\n});`,
+                concept: "forEach هي method تأخذ دالة وتنفذها على كل عنصر في المصفوفة.",
+                realWorld: "تطبيق خصم على كل منتج في السلة: لكل منتج نخصم 10%.",
+                breakdown: ["forEach يمر على كل عنصر تلقائيًا", "لكل عنصر، ينفذ الدالة التي أعطيناه", "الدالة تستقبل العنصر ورقمه"],
+                mental: "forEach مثل 'قل لي ماذا تفعل بكل عنصر، وسأقوم بتطبيقه على جميع العناصر'.",
+                mistake: "محاولة استخدام break أو continue داخل forEach - لا تعمل معها.",
+                pro: "forEach أكثر قراءة من for التقليدية عندما تريد تنفيذ نفس العملية على كل العناصر.",
+                challenge: "استخدم forEach لطباعة أطوال أسماء الفواكه."
+            },
+            {
+                title: "38. تحويل المصفوفات باستخدام map 🗺️",
+                level: "Intermediate",
+                code: `let numbers = [1, 2, 3, 4];\nlet doubled = numbers.map(function(num) {\n    return num * 2;\n});\nconsole.log(doubled);`,
+                concept: "map() ينشئ مصفوفة جديدة عن طريق تطبيق دالة على كل عنصر من المصفوفة الأصلية.",
+                realWorld: "تحويل الأسعار من دولار إلى عملة محلية: لكل سعر، نضرب في سعر الصرف.",
+                breakdown: ["numbers = [1,2,3,4]", "map يأخذ كل رقم ويضربه في 2", "ينشئ مصفوفة جديدة [2,4,6,8]"],
+                mental: "map مثل 'آلة تحويل' - تدخل أرقامًا، وتخرج أرقامًا محولة حسب القانون.",
+                mistake: "نسيان return داخل دالة map - بدون return ستحصل على مصفوفة من undefined.",
+                pro: "map لا تعدل المصفوفة الأصلية، بل تنشئ نسخة جديدة - هذا يسمى البرمجة الوظيفية.",
+                challenge: "استخدم map لتحويل مصفوفة درجات [50,60,70] إلى 'ناجح' إذا >=50 و'ساقط' إذا أقل."
+            },
+            {
+                title: "39. تصفية المصفوفات باستخدام filter 🎯",
+                level: "Intermediate",
+                code: `let numbers = [10, 25, 30, 45, 50];\nlet filtered = numbers.filter(function(num) {\n    return num >= 30;\n});\nconsole.log(filtered);`,
+                concept: "filter() ينشئ مصفوفة جديدة تحتوي فقط على العناصر التي تجتاز اختبارًا معينًا.",
+                realWorld: "عرض المنتجات المتوفرة فقط (quantity > 0) في متجر إلكتروني.",
+                breakdown: ["numbers = [10,25,30,45,50]", "filter يفحص كل رقم: هل هو >=30؟", "10: لا → يُستبعد, 25: لا → يُستبعد, 30: نعم → يُضاف, 45: نعم, 50: نعم", "الناتج: [30,45,50]"],
+                mental: "filter مثل 'غربال' - يسمح فقط للعناصر التي تحقق الشرط بالمرور.",
+                mistake: "الخلط بين filter و map - filter ينتقي، map يحول.",
+                pro: "filter هو الأداة المثالية لإزالة العناصر غير المرغوب فيها من المصفوفات.",
+                challenge: "استخدم filter لاستخراج الأعداد الزوجية فقط من [1,2,3,4,5,6]."
+            },
+            {
+                title: "40. المصفوفات في JavaScript - ملخص شامل وشهادة الاجتياز 🎓",
+                level: "Intermediate",
+                code: `let students = ["أحمد", "عمر", "سارة"];\nstudents.push("ليلى");\nlet filtered = students.filter(name => name.length >= 4);\nconsole.log("الطلاب ذوو الأسماء الطويلة:", filtered);`,
+                concept: "نستعرض قوة المصفوفات: إنشاء، إضافة، تصفية، كل ذلك بأسطر قليلة.",
+                realWorld: "تطبيق إدارة الطلاب: إضافة طالب جديد، ثم استخراج الطلاب ذوي الأسماء الطويلة.",
+                breakdown: ["ننشئ مصفوفة students", "نضيف 'ليلى' باستخدام push", "نستخدم filter لاختيار الأسماء طولها >=4 أحرف", "'أحمد'(4) و 'سارة'(4) و 'ليلى'(4) جميعهم في النتيجة"],
+                mental: "المصفوفات مع forEach, map, filter تشكل ثالوث قوة معالجة البيانات في JavaScript.",
+                mistake: "الاعتقاد أن كل هذه الميثودات متوفرة في كل لغات البرمجة - هي خاصة بـ JS الحديثة.",
+                pro: "تهانينا! أنت الآن تفهم أساسيات JavaScript: المتغيرات، الشروط، الحلقات، والمصفوفات. أنت جاهز للاختبار! 🚀",
+                challenge: "قم بإنشاء مصفوفة من 5 أرقام، ثم استخدم filter لاستخراج الأعداد > 10، ثم map لضربها في 2."
+            }
+        ];
+
+        // --- ثانياً: مصفوفة الأسئلة (50 سؤالاً فريداً مستخلصاً من الأكواد المرفقة) ---
+        const quizData = [
+            {
+                q: "ماذا ينتج عن تشغيل الكود التالي؟\nlet isOpen = true;\nconsole.log(!isOpen);",
+                opts: ["true", "false", "undefined", "null"],
+                ans: 1,
+                hint: "معامل النفي ! يعكس القيمة: true تصبح false والعكس صحيح."
+            },
+            {
+                q: "ما هو الغرض من الكود التالي؟\nlet isLoggedIn = false;\nif (!isLoggedIn) {\n    console.log('Please log in first.');\n}",
+                opts: ["طباعة رسالة إذا كان المستخدم مسجلاً", "طباعة رسالة إذا كان المستخدم غير مسجل", "تسجيل دخول المستخدم تلقائيًا", "حذف حساب المستخدم"],
+                ans: 1,
+                hint: "!isLoggedIn تعني 'إذا لم يكن مسجلاً'، أي عندما يكون isLoggedIn = false."
+            },
+            {
+                q: "ماذا يحدث عند تشغيل هذا الكود؟\nlet username = '';\nif (!username) {\n    console.log('Username is empty.');\n}",
+                opts: ["يطبع 'Username is empty'", "لا يطبع شيئًا", "يحدث خطأ", "يطبع قيمة username"],
+                ans: 0,
+                hint: "النص الفارغ '' هو قيمة falsy، لذا !username = true وينفذ الشرط."
+            },
+            {
+                q: "في الكود التالي، متى يتم منح الدخول للمقاعد العادية؟\nif (hasTicket && !isVip) { console.log('Access granted to standard seating.'); }",
+                opts: ["عند وجود تذكرة فقط", "عند وجود تذكرة وعدم كون المستخدم VIP", "عند كون المستخدم VIP فقط", "دائمًا"],
+                ans: 1,
+                hint: "الشرط يحتاج: hasTicket = true AND isVip = false (أي !isVip = true)."
+            },
+            {
+                q: "كم شرطًا يتم التحقق منه في هذا الكود؟\nif (isSystemOnline && hasAdminPrivileges && !isPasswordExpired)",
+                opts: ["شرط واحد", "شرطان", "ثلاثة شروط", "أربعة شروط"],
+                ans: 2,
+                hint: "ثلاثة شروط مترابطة بـ &&: isSystemOnline, hasAdminPrivileges, !isPasswordExpired."
+            },
+            {
+                q: "بناءً على قاعدة دي مورجان، ما المكافئ لـ !(isAdult || hasParentalConsent)؟",
+                opts: ["!isAdult && !hasParentalConsent", "!isAdult || !hasParentalConsent", "isAdult && hasParentalConsent", "isAdult || hasParentalConsent"],
+                ans: 0,
+                hint: "قاعدة دي مورجان: نفي OR هو AND مع النفي: !(A || B) = !A && !B."
+            },
+            {
+                q: "في نظام الصراف الآلي، ما الترتيب الصحيح للشروط المتداخلة؟",
+                opts: ["الرصيد → الرقم السري → البطاقة", "الرقم السري → البطاقة → الرصيد", "البطاقة → الرقم السري → الرصيد", "الرقم السري → الرصيد → البطاقة"],
+                ans: 2,
+                hint: "نتحقق أولاً من صحة البطاقة، ثم الرقم السري، ثم الرصيد - هذا هو الترتيب المنطقي."
+            },
+            {
+                q: "ماذا تطبع حلقة for التالية؟\nfor (let i = 1; i <= 3; i++) { console.log(i); }",
+                opts: ["1,2,3", "1,2,3,4", "0,1,2,3", "3,2,1"],
+                ans: 0,
+                hint: "تبدأ من 1، تستمر طالما i<=3، وتزيد بمقدار 1 كل مرة: 1,2,3."
+            },
+            {
+                q: "ماذا تطبع هذه الحلقة التنازلية؟\nfor (let i = 3; i >= 1; i--) { console.log(i); }",
+                opts: ["1,2,3", "3,2,1", "3,2,1,0", "1,2,3,4"],
+                ans: 1,
+                hint: "تبدأ من 3، تنقص حتى تصبح أقل من 1: 3,2,1."
+            },
+            {
+                q: "ماذا يطبع هذا الكود؟\nfor (let i = 1; i <= 6; i++) {\n    if (i % 2 === 0) { console.log(i); }\n}",
+                opts: ["1,3,5", "2,4,6", "1,2,3,4,5,6", "لا يطبع شيئًا"],
+                ans: 1,
+                hint: "الشرط i % 2 === 0 يتحقق من الأعداد الزوجية: 2,4,6."
+            },
+            {
+                q: "في نظام المحاولات، ماذا يحدث عند attempt === 3؟\nif (attempt === 3) { console.log('تم قفل الحساب'); }",
+                opts: ["يتم قفل الحساب فورًا", "يتم إعطاء محاولة إضافية", "يتم إعادة تعيين العداد", "يتم طباعة تنبيه"],
+                ans: 3,
+                hint: "الكود يطبع تنبيه 'تم قفل الحساب' فقط، التنفيذ الفعلي يحتاج كود إضافي."
+            },
+            {
+                q: "في نظام مراقبة الشحن، متى يظهر تنبيه 'اكتمل الشحن'؟",
+                opts: ["عند battery = 95", "عند battery = 100", "عند battery = 50", "عند battery = 0"],
+                ans: 1,
+                hint: "الشرط if (battery === 100) هو الذي يظهر التنبيه عند اكتمال الشحن."
+            },
+            {
+                q: "في نظام درجة الحرارة، كم مرة يتم طباعة 'نظام ذكي' إذا كانت temp من 20 إلى 25؟",
+                opts: ["مرة واحدة", "مرتين", "ثلاث مرات", "أربع مرات"],
+                ans: 1,
+                hint: "مرة عند temp=22 (درجة مثالية)، ومرة عند temp=25 (حرارة مرتفعة)."
+            },
+            {
+                q: "كيف نصل إلى العنصر الأول في مصفوفة fruits؟",
+                opts: ["fruits[1]", "fruits[0]", "fruits.first()", "fruits.0"],
+                ans: 1,
+                hint: "المصفوفات تبدأ من رقم 0، لذا العنصر الأول هو fruits[0]."
+            },
+            {
+                q: "ماذا يطبع هذا الكود؟\nlet friends = ['أحمد', 'عمر', 'علي'];\nconsole.log(friends.length);",
+                opts: ["2", "3", "4", "0"],
+                ans: 1,
+                hint: "length يعطي عدد العناصر في المصفوفة، وهنا 3 عناصر."
+            },
+            {
+                q: "في تكرار المصفوفات، ما هو دور i في for (let i = 0; i < arr.length; i++)؟",
+                opts: ["عنصر المصفوفة", "قيمة العنصر", "رقم العنصر (index)", "طول المصفوفة"],
+                ans: 2,
+                hint: "i هو العداد الذي يستخدم كرقم (index) للوصول لعناصر المصفوفة."
+            },
+            {
+                q: "ما الفرق بين for...of و for التقليدية؟",
+                opts: ["for...of أسرع", "for...of تعطيك العنصر مباشرة بدون index", "for...of لا تعمل مع المصفوفات", "لا فرق"],
+                ans: 1,
+                hint: "for...of تعطيك قيمة العنصر نفسه، بينما التقليدية تعطيك index وتحتاج arr[i]."
+            },
+            {
+                q: "ماذا يفعل success++ في الكود التالي؟\nif (grades[i] >= 50) { success++; }",
+                opts: ["يزيد قيمة الدرجة", "يزيد عداد الناجحين بمقدار 1", "ينقص عداد الناجحين", "يطبع قيمة success"],
+                ans: 1,
+                hint: "++ هي معامل الزيادة، تزيد قيمة success بمقدار 1."
+            },
+            {
+                q: "كيف نحسب متوسط مجموعة من الأرقام؟",
+                opts: ["sum + length", "sum - length", "sum / length", "sum * length"],
+                ans: 2,
+                hint: "المتوسط = مجموع القيم / عدد القيم."
+            },
+            {
+                q: "في تصنيف التقديرات، لماذا نرتب الشروط من الأعلى إلى الأقل (85 ثم 70 ثم 50)؟",
+                opts: ["لجعل الكود أسرع", "لأن JavaScript تتطلب ذلك", "لتجنب تصنيف الدرجات العالية في الفئات الأقل", "لجعل الكود أقصر"],
+                ans: 2,
+                hint: "إذا بدأت بـ 50، فدرجة 85 ستصنف 'مقبول' لأنها fulfill الشرط 85>=50 أولاً."
+            },
+            {
+                q: "أي من القيم التالية تعتبر 'falsy' في JavaScript؟",
+                opts: ["'Hello'", "[]", "{}", "'' (نص فارغ)"],
+                ans: 3,
+                hint: "القيم falsy: '', 0, null, undefined, false, NaN. الباقي truthy."
+            },
+            {
+                q: "ما الفرق بين !x و x !== 5؟",
+                opts: ["لا فرق", "!x تعكس القيمة البوليانية، !== تقارن عدم المساواة", "!x للمقارنة الرقمية فقط", "!x أسرع في التنفيذ"],
+                ans: 1,
+                hint: "! تعكس truthy/falsy إلى boolean، بينما !== تقارن قيمتين محددتين."
+            },
+            {
+                q: "ماذا يفعل break داخل الحلقة؟",
+                opts: ["يتخطى الدورة الحالية", "ينهي الحلقة بالكامل", "يعيد تشغيل الحلقة", "يزيد العداد"],
+                ans: 1,
+                hint: "break يخرج من الحلقة فورًا ولا يكمل باقي الدورات."
+            },
+            {
+                q: "ماذا يفعل continue داخل الحلقة؟",
+                opts: ["ينهي الحلقة", "يتخطى بقية الكود في الدورة الحالية وينتقل للتالية", "يعيد تشغيل الحلقة من البداية", "يوقف البرنامج"],
+                ans: 1,
+                hint: "continue يتخطى الأوامر التالية في نفس الدورة ويذهب للدورة التالية."
+            },
+            {
+                q: "كيف نصل إلى الرقم 5 في مصفوفة matrix = [[1,2,3], [4,5,6], [7,8,9]]؟",
+                opts: ["matrix[1][1]", "matrix[2][2]", "matrix[1][2]", "matrix[2][1]"],
+                ans: 0,
+                hint: "الصف الأول (index0) = [1,2,3]، الثاني (index1) = [4,5,6]، العنصر الثاني (index1) = 5."
+            },
+            {
+                q: "ماذا تعيد includes إذا كان العنصر غير موجود في المصفوفة؟",
+                opts: ["true", "false", "null", "undefined"],
+                ans: 1,
+                hint: "includes تعيد true إذا وجدت العنصر، و false إذا لم تجده."
+            },
+            {
+                q: "أي من هذه الدوال يضيف عنصرًا إلى نهاية المصفوفة؟",
+                opts: ["push()", "pop()", "unshift()", "shift()"],
+                ans: 0,
+                hint: "push يضيف في النهاية، pop يزيل من النهاية، unshift يضيف في البداية، shift يزيل من البداية."
+            },
+            {
+                q: "أي من هذه الدوال يزيل أول عنصر من المصفوفة ويعيده؟",
+                opts: ["push()", "pop()", "unshift()", "shift()"],
+                ans: 3,
+                hint: "shift يزيل العنصر الأول ويعيده، pop يزيل الأخير ويعيده."
+            },
+            {
+                q: "ماذا يفعل ... (spread operator) في الكود [...fruits, ...vegetables]؟",
+                opts: ["يدمج المصفوفتين", "يقارن المصفوفتين", "يحذف المصفوفتين", "يعكس المصفوفتين"],
+                ans: 0,
+                hint: "spread operator يفرد عناصر المصفوفات ويدمجها في مصفوفة جديدة."
+            },
+            {
+                q: "ما الفرق بين copy = original و copy = [...original]؟",
+                opts: ["لا فرق", "الأول يخلق مرجعًا، الثاني يخلق نسخة مستقلة", "الأول أسرع", "الثاني أبطأ"],
+                ans: 1,
+                hint: "النسخة بالمرجع تؤثر التعديلات على الأصل، بينما spread يخلق نسخة جديدة مستقلة."
+            },
+            {
+                q: "ماذا يفعل forEach بالمصفوفات؟",
+                opts: ["ينشئ مصفوفة جديدة", "يعدل المصفوفة الأصلية", "ينفذ دالة على كل عنصر", "يحذف عناصر المصفوفة"],
+                ans: 2,
+                hint: "forEach يأخذ دالة وينفذها على كل عنصر في المصفوفة."
+            },
+            {
+                q: "ما الفرق بين map و forEach؟",
+                opts: ["لا فرق", "map ينشئ مصفوفة جديدة، forEach لا يعيد شيئًا", "forEach أسرع", "map لا يعمل مع الأرقام"],
+                ans: 1,
+                hint: "map يقوم بتحويل العناصر وإرجاع مصفوفة جديدة، بينما forEach للتنفيذ فقط."
+            },
+            {
+                q: "ماذا تفعل filter بالمصفوفات؟",
+                opts: ["تضيف عناصر جديدة", "تزيل عناصر حسب شرط", "تعدل كل العناصر", "ترتب العناصر"],
+                ans: 1,
+                hint: "filter تنتقي العناصر التي تحقق شرطًا معينًا وتعيد مصفوفة جديدة بها."
+            },
+            {
+                q: "ماذا يطبع هذا الكود؟\nlet fruits = ['تفاح', 'موز'];\nfruits.push('برتقال');\nconsole.log(fruits.length);",
+                opts: ["2", "3", "4", "1"],
+                ans: 1,
+                hint: "push أضاف عنصرًا، فأصبح الطول 3."
+            },
+            {
+                q: "ماذا يطبع هذا الكود؟\nlet last = fruits.pop();\nconsole.log(last);",
+                opts: ["آخر عنصر تمت إزالته", "أول عنصر", "طول المصفوفة", "undefined"],
+                ans: 0,
+                hint: "pop تعيد العنصر الذي تمت إزالته (آخر عنصر)."
+            },
+            {
+                q: "كيف تتحقق إذا كان عنصر ما موجودًا في مصفوفة؟",
+                opts: ["arr.exists()", "arr.include()", "arr.includes()", "arr.has()"],
+                ans: 2,
+                hint: "includes هي الطريقة الصحيحة للتحقق من وجود عنصر."
+            },
+            {
+                q: "ماذا يعيد indexOf إذا لم يجد العنصر؟",
+                opts: ["0", "1", "-1", "undefined"],
+                ans: 2,
+                hint: "indexOf يعيد -1 إذا لم يجد العنصر المطلوب."
+            },
+            {
+                q: "في مصفوفة grades = [30,55,80,45,90]، كم عدد الناجحين (>=50)؟",
+                opts: ["2", "3", "4", "5"],
+                ans: 1,
+                hint: "الدرجات >=50: 55,80,90 → 3 درجات ناجحة."
+            },
+            {
+                q: "ما متوسط الدرجات [30, 55, 80, 45, 90]؟",
+                opts: ["50", "55", "60", "65"],
+                ans: 2,
+                hint: "المجموع = 300، 300/5 = 60."
+            },
+            {
+                q: "كيف تصنف درجة 75 في هذا النظام: 85+ ممتاز، 70+ جيد جداً، 50+ مقبول؟",
+                opts: ["ممتاز", "جيد جداً", "مقبول", "ساقط"],
+                ans: 1,
+                hint: "75 أكبر من 70 وأقل من 85، لذا هي 'جيد جداً'."
+            },
+            {
+                q: "ماذا تعني علامة = في JavaScript؟",
+                opts: ["مقارنة", "تعيين قيمة", "مساواة منطقية", "نفي"],
+                ans: 1,
+                hint: "= تستخدم لتعيين قيمة للمتغير، وليس للمقارنة."
+            },
+            {
+                q: "ماذا تعني علامة === في JavaScript؟",
+                opts: ["تعيين قيمة", "مقارنة بالقيمة فقط", "مقارنة بالقيمة والنوع معًا", "نفي"],
+                ans: 2,
+                hint: "=== تتحقق من تطابق القيمة ونوع البيانات معًا."
+            },
+            {
+                q: "أي من هذه الأسماء يعتبر اسم متغير صحيح في JavaScript؟",
+                opts: ["2name", "my-name", "myName", "my name"],
+                ans: 2,
+                hint: "أسماء المتغيرات: تبدأ بحرف أو _ أو $، لا تبدأ برقم، لا تحتوي مسافات أو شرطات."
+            },
+            {
+                q: "ماذا يحدث إذا استخدمنا متغيرًا قبل تعريفه؟",
+                opts: ["يصبح تلقائيًا null", "يحدث خطأ ReferenceError", "يصبح undefined", "يعمل بشكل طبيعي"],
+                ans: 1,
+                hint: "JavaScript لا تسمح باستخدام متغير قبل تعريفه مع let و const."
+            },
+            {
+                q: "أي من هذه الدوال تزيل آخر عنصر من المصفوفة؟",
+                opts: ["shift()", "unshift()", "push()", "pop()"],
+                ans: 3,
+                hint: "pop تزيل آخر عنصر، shift تزيل أول عنصر."
+            },
+            {
+                q: "ماذا يطبع هذا الكود؟\nlet x = 5;\nif (x = 10) { console.log('Hello'); }",
+                opts: ["Hello", "لا يطبع شيئًا", "خطأ", "undefined"],
+                ans: 0,
+                hint: "x = 10 هو تعيين وليس مقارنة، وتكون قيمته 10 (truthy) فينفذ الشرط."
+            },
+            {
+                q: "كيف نكتب شرط 'إذا كان x أكبر من 5 وأقل من 10'؟",
+                opts: ["if (x > 5 && x < 10)", "if (5 < x < 10)", "if (x > 5 or x < 10)", "if (x > 5 & x < 10)"],
+                ans: 0,
+                hint: "نستخدم && لربط الشرطين: x > 5 AND x < 10."
+            },
+            {
+                q: "ماذا تطبع هذه الحلقة؟\nfor (let i = 0; i < 3; i++) {\n    if (i === 1) continue;\n    console.log(i);\n}",
+                opts: ["0,1,2", "0,2", "1,2", "0,1"],
+                ans: 1,
+                hint: "عند i=1، continue يتخطى الطباعة، فيطبع فقط 0 و 2."
+            },
+            {
+                q: "ماذا تطبع هذه الحلقة؟\nfor (let i = 0; i < 3; i++) {\n    if (i === 1) break;\n    console.log(i);\n}",
+                opts: ["0,1,2", "0,2", "0", "0,1"],
+                ans: 2,
+                hint: "عند i=1، break يخرج من الحلقة، فيطبع فقط 0."
+            },
+            {
+                q: "تهانينا! بعد دراسة هذه الدروس، أنت الآن:",
+                opts: ["مبتدئ في JavaScript", "تفهم المتغيرات والشروط والحلقات والمصفوفات", "خبير في JavaScript", "لا شيء مما سبق"],
+                ans: 1,
+                hint: "لقد تعلمت الأساسيات: المتغيرات، الشروط، الحلقات، والمصفوفات - أنت جاهز للمزيد! 🎉"
+            }
+        ];
+
+        // --- ثالثاً: هيكل الصفحة وتشغيل الواجهة البرمجية ---
+        let currentLessonIndex = 0;
+        let currentQuizIndex = 0;
+        let studentAnswers = new Array(quizData.length).fill(null);
+        let studentName = "";
+        let quizTimer = null;
+        let timeLeft = 3600;
+
+        function loadLesson(index) {
+            const lesson = lessonsData[index];
+            document.getElementById('lesson-progress').innerText = `الدرس ${index + 1} من ${lessonsData.length}`;
+            
+            let html = `
+                <h3>${lesson.title}</h3>
+                <span class="badge" style="background-color: #2ea44f; color: #fff;">المستوى: ${lesson.level}</span>
+                
+                <p style="margin-top:15px;"><b>💡 المفهوم البرمجي الأساسي:</b> ${lesson.concept}</p>
+                <div class="info-block"><b>🌍 مثال من الحياة الواقعية:</b> ${lesson.realWorld}</div>
+                
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <span>💻 ساحة كود مستر روبوت التفاعلية</span>
+                        <button class="btn btn-check" style="padding:4px 10px; font-size:0.8rem; margin:0;" onclick="runLessonCode(${index})">تشغيل وفحص الكود ⚡</button>
+                    </div>
+                    <textarea id="code-editor-${index}" class="code-editor">${lesson.code}</textarea>
+                    <div class="console-output">
+                        <div class="console-title">🖥️ لوحة تحكم المتصفح (Console Output):</div>
+                        <div id="console-output-${index}">اضغط على تشغيل لرؤية المخرجات الحية...</div>
+                    </div>
+                </div>
+
+                <h4>📝 تحليل السطور البرمجية خطوة بخطوة:</h4>
+                <ul class="breakdown-list">
+                    ${lesson.breakdown.map(item => `<li>${item}</li>`).join('')}
+                </ul>
+
+                <div class="info-block challenge"><b>🤖 تحدي المهندس أندرو:</b> ${lesson.challenge}</div>
+                <div class="info-block mistake"><b>⚠️ خطأ شائع احذر منه:</b> ${lesson.mistake}</div>
+                <p style="color: var(--accent-color);"><b>🎯 نصيحة المحترفين (Pro-Tip):</b> ${lesson.pro}</p>
+            `;
+            
+            document.getElementById('lesson-content-area').innerHTML = html;
+            document.getElementById('prev-lesson-btn').disabled = (index === 0);
+            document.getElementById('next-lesson-btn').disabled = (index === lessonsData.length - 1);
+        }
+
+        function runLessonCode(index) {
+            const editor = document.getElementById(`code-editor-${index}`);
+            const outputDiv = document.getElementById(`console-output-${index}`);
+            const userCode = editor.value;
+            
+            let logs = [];
+            const customConsole = {
+                log: function(msg) {
+                    logs.push(msg);
+                }
+            };
+
+            try {
+                const runFn = new Function('console', userCode);
+                runFn(customConsole);
+                if (logs.length === 0) {
+                    outputDiv.innerHTML = "<span style='color:var(--warning-color);'>تم تشغيل الكود بنجاح ولكن لا توجد مخرجات للطباعة. أضف console.log() لرؤية النتيجة!</span>";
+                } else {
+                    outputDiv.innerHTML = logs.map(l => {
+                        if (typeof l === 'object') return JSON.stringify(l);
+                        return l;
+                    }).join('\n');
+                }
+                outputDiv.style.color = "#58a6ff";
+            } catch (err) {
+                outputDiv.innerHTML = "❌ خطأ في الكود البرمجي الخاص بك:\n" + err.message;
+                outputDiv.style.color = "var(--danger-color)";
+            }
+        }
+
+        function navigateLesson(direction) {
+            currentLessonIndex += direction;
+            if (currentLessonIndex >= 0 && currentLessonIndex < lessonsData.length) {
+                loadLesson(currentLessonIndex);
+            }
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name-input').value.trim();
+            if (nameInput === "") {
+                alert("برجاء إدخال اسمك ثلاثي لبدء الاختبار واستخراج التقرير بنجاح! 🚀");
+                return;
+            }
+            studentName = nameInput;
+            document.getElementById('quiz-setup').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('timer-box').style.display = 'block';
+            
+            startTimer();
+            loadQuizQuestion(currentQuizIndex);
+        }
+
+        function startTimer() {
+            quizTimer = setInterval(function() {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById('timer-display').innerText = 
+                    (mins < 10 ? "0" + mins : mins) + ":" + (secs < 10 ? "0" + secs : secs);
+                
+                if (timeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    alert("انتهى وقت الاختبار التلقائي! سيتم تجميع وإرسال إجاباتك الحالية فوراً للتقييم.");
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuizQuestion(index) {
+            const qData = quizData[index];
+            document.getElementById('quiz-progress').innerText = `السؤال ${index + 1} من ${quizData.length}`;
+            document.getElementById('question-title').innerText = `السؤال الحالي رقم (${index + 1}):`;
+            
+            let html = `
+                <div style="font-size: 1.2rem; margin-bottom: 20px; font-weight: bold; white-space: pre-wrap; line-height:1.6; color:#ffd700;">${qData.q}</div>
+                
+                <div class="interactive-tab">
+                    <div class="interactive-tab-header" onclick="this.parentElement.classList.toggle('active')">💡 اضغط هنا لإظهار تلميحة المهندس أندرو المساعدة للمساعدة في الحل</div>
+                    <div class="interactive-tab-content">${qData.hint}</div>
+                </div>
+
+                <ul class="options-list">
+                    ${qData.opts.map((opt, oIdx) => `
+                        <li class="option-item" id="opt-item-${oIdx}" onclick="selectOption(${oIdx})">
+                            <input type="radio" name="quiz-opt" id="opt-${oIdx}" value="${oIdx}" ${studentAnswers[index] === oIdx ? 'checked' : ''}>
+                            <label for="opt-${oIdx}" style="cursor:pointer; width:100%; display:block;">${opt}</label>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+            
+            document.getElementById('dynamic-quiz-area').innerHTML = html;
+            document.getElementById('feedback-area').innerHTML = "";
+            
+            document.getElementById('prev-quiz-btn').disabled = (index === 0);
+            document.getElementById('next-quiz-btn').disabled = (index === quizData.length - 1);
+        }
+
+        function selectOption(optIdx) {
+            document.getElementById(`opt-${optIdx}`).checked = true;
+            studentAnswers[currentQuizIndex] = optIdx;
+        }
+
+        function checkCurrentAnswer() {
+            const selected = studentAnswers[currentQuizIndex];
+            if (selected === null) {
+                document.getElementById('feedback-area').innerHTML = `<p class="feedback-msg" style="color: var(--warning-color);">⚠️ يرجى تحديد إجابة أولاً للتحقق منها!</p>`;
+                return;
+            }
+            
+            const correctAns = quizData[currentQuizIndex].ans;
+            
+            for(let i=0; i<quizData[currentQuizIndex].opts.length; i++) {
+                const item = document.getElementById(`opt-item-${i}`);
+                if(item) {
+                    item.classList.remove('correct', 'wrong');
+                    if(i === correctAns) item.classList.add('correct');
+                    else if(i === selected) item.classList.add('wrong');
+                }
+            }
+
+            if (selected === correctAns) {
+                document.getElementById('feedback-area').innerHTML = `<p class="feedback-msg" style="color: var(--success-color);">🎉 إجابة ممتازة وصحيحة عبقري مستر روبوت المطور! تابع للأمام.</p>`;
+            } else {
+                document.getElementById('feedback-area').innerHTML = `<p class="feedback-msg" style="color: var(--danger-color);">❌ إجابة غير دقيقة. راجع التلميحة المساعدة بالأعلى وحاول مجدداً بثقة!</p>`;
+            }
+        }
+
+        function navigateQuiz(direction) {
+            currentQuizIndex += direction;
+            if (currentQuizIndex >= 0 && currentQuizIndex < quizData.length) {
+                loadQuizQuestion(currentQuizIndex);
+            }
+        }
+
+        function submitQuiz() {
+            let unanswered = 0;
+            studentAnswers.forEach(ans => { if(ans === null) unanswered++; });
+            
+            if (unanswered > 0) {
+                if(!confirm(`انتبه! لديك ${unanswered} سؤالاً لم تقم بالإجابة عليها بعد في الاختبار الشامل. هل تريد الاستمرار وإنهاء الاختبار بالكامل على أي حال؟`)) {
+                    return;
+                }
+            }
+            
+            clearInterval(quizTimer);
+            document.getElementById('timer-box').style.display = 'none';
+            
+            let finalScore = 0;
+            let totalQuestions = quizData.length;
+            
+            quizData.forEach((quiz, index) => {
+                if (studentAnswers[index] === quiz.ans) {
+                    finalScore++;
+                }
+            });
+            
+            let percentage = Math.round((finalScore / totalQuestions) * 100);
+            
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('result-container').style.display = 'block';
+            document.getElementById('score-summary').innerHTML = `لقد أجبت بشكل صحيح على <b>${finalScore}</b> من أصل <b>${totalQuestions}</b> سؤال بنسبة نجاح بلغت <b>${percentage}%</b>.`;
+            
+            document.getElementById('cert-name').innerText = studentName;
+            document.getElementById('cert-score').innerText = `بدرجة تميز بلغت: ${percentage}%`;
+        }
+
+        function shareToWhatsApp() {
+            const targetPhone = "201555772562";
+            const currentScore = document.getElementById('cert-score').innerText.split(': ')[1];
+            const message = `مرحباً مهندس / أندرو، أنا الطالب/الطالبة: ${studentName}.\nهذا تقرير بالواجبات المطلوبة مني للحصة الثالثة وقد اجتزت الواجبات بنسبة تميز بلغت ${currentScore}! 🎉🤖`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${targetPhone}&text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        window.onload = function() {
+            loadLesson(currentLessonIndex);
+        };
+    </script>
+</body>
+</html>
